@@ -91,6 +91,9 @@ def source_location(settings: Settings, folder: str, pinned_ref: str = "") -> di
             return {**result, "provider": "Git", "repository": "Configured Git registry"}
     except ValueError:
         return {**result, "provider": "Git", "repository": "Configured Git registry"}
+    # Bitbucket Cloud uses a separate host for SSH transport and web links.
+    if parsed.scheme == "ssh" and host == "ssh.bitbucket.org":
+        host = "bitbucket.org"
     repository_url = "https://" + host + "/" + quote(path, safe="/")
     provider, tree = (
         ("Bitbucket", "/src/")
