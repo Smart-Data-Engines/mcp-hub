@@ -12,6 +12,16 @@ from mcp_hub.registry import source_location
             "https://bitbucket.org/team/registry/src/feature%2Fnew/alice/alpha",
         ),
         (
+            "git@ssh.bitbucket.org:team/registry.git",
+            "Bitbucket",
+            "https://bitbucket.org/team/registry/src/feature%2Fnew/alice/alpha",
+        ),
+        (
+            "ssh://git@ssh.bitbucket.org/team/registry.git",
+            "Bitbucket",
+            "https://bitbucket.org/team/registry/src/feature%2Fnew/alice/alpha",
+        ),
+        (
             "ssh://git@github.com/team/registry.git",
             "GitHub",
             "https://github.com/team/registry/tree/feature%2Fnew/alice/alpha",

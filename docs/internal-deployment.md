@@ -15,6 +15,11 @@ console source editing is needed. A read-only access key also works: set
 the server from the console. Source location and optional file browsing remain available.
 Worker containers never receive its SSH key, the Redis password or the Docker socket.
 
+For Bitbucket Cloud, use `git@ssh.bitbucket.org:workspace/repository.git` for
+`REGISTRY_GIT_REMOTE`. Pin the keys for `ssh.bitbucket.org` after checking
+[Atlassian's published fingerprints](https://support.atlassian.com/bitbucket-cloud/docs/configure-ssh-and-two-step-verification/).
+Keep strict host key checking enabled. The console uses `bitbucket.org` for web links.
+
 The remote Git branch is authoritative. Source reads fetch its current revision;
 writes use normal fast-forward pushes. A concurrent edit or rejected push returns
 an error and requires reloading; the hub never forces a remote branch update or
