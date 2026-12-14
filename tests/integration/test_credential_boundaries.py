@@ -63,6 +63,30 @@ async def test_only_mine_does_not_silently_switch_to_forced_global_account(harne
     assert result["isError"] and not harness.session.calls
 
 
+@pytest.mark.parametrize("source", ["stored", "per_request"])
+async def test_nested_connection_values_are_masked_in_responses_and_audit(harness, source):
+    first, second = "sample-access-value-A", "sample-access-value-B"
+    values = {"accounts": [{"repository": "sample/project", "tokens": [first, [second]]}]}
+    headers = {}
+    if source == "stored":
+        await harness.hub.credentials.save("alice", "alpha", values)
+    else:
+        headers["X-Hub-Credentials"] = dumps({"alpha": values})
+
+    response = await harness.rpc(
+        "tools/call",
+        {"name": "alpha.lookup", "arguments": {"query": f"sample/project {first} {second}"}},
+        headers,
+    )
+    assert not response.json()["result"]["isError"]
+    assert harness.session.calls[0][1]["credentials"]["accounts"] == values["accounts"]
+    audit = await harness.hub.redis.lrange(harness.hub.store.key("audit:spool"), 0, -1)
+    assert len(audit) == 1
+    for data in [response.text, audit[0]]:
+        assert first not in data and second not in data
+        assert "sample/project [REDACTED] [REDACTED]" in data
+
+
 async def test_global_secret_rotation_keeps_running_snapshot_redaction(harness):
     old = "old-value-that-must-remain-private"
     await harness.hub.credentials.save_global_env("alpha", {"SERVICE_PASSWORD": old})

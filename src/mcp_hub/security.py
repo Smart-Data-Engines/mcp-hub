@@ -45,32 +45,36 @@ def secret_key(key: str) -> bool:
 
 def secret_values(value: Any) -> tuple[str, ...]:
     found: list[str] = []
-    if isinstance(value, dict):
-        for key, item in value.items():
+
+    def collect(item: Any, key: str) -> None:
+        if isinstance(item, dict):
+            for name, child in item.items():
+                collect(child, str(name))
+        elif isinstance(item, list):
+            # Array entries inherit the containing field's redaction rules.
+            for child in item:
+                collect(child, key)
+        elif isinstance(item, str) and item.lower() not in _PLACEHOLDERS:
             if key in {"user", "username", "_hub_username", "_hub_user_id", "_hub_principal"}:
-                continue
-            if isinstance(item, str) and item.lower() not in _PLACEHOLDERS:
-                for connection in _URI.finditer(item):
-                    found.extend((connection[2], unquote(connection[2])))
-                metadata = str(key).lower().rsplit("_", 1)[-1] in {
-                    "url",
-                    "uri",
-                    "host",
-                    "port",
-                    "path",
-                    "region",
-                    "database",
-                    "schema",
-                    "repository",
-                    "timeout",
-                }
-                if secret_key(str(key)) or not metadata:
-                    found.append(item)
-            elif isinstance(item, (dict, list)):
-                found.extend(secret_values(item))
-    elif isinstance(value, list):
-        for item in value:
-            found.extend(secret_values(item))
+                return
+            for connection in _URI.finditer(item):
+                found.extend((connection[2], unquote(connection[2])))
+            metadata = key.lower().rsplit("_", 1)[-1] in {
+                "url",
+                "uri",
+                "host",
+                "port",
+                "path",
+                "region",
+                "database",
+                "schema",
+                "repository",
+                "timeout",
+            }
+            if secret_key(key) or not metadata:
+                found.append(item)
+
+    collect(value, "")
     return tuple(found)
 
 

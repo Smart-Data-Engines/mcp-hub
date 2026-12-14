@@ -103,3 +103,9 @@ and run `docker compose --profile build build --pull --no-cache hub upstream-ima
 The build applies the available Bookworm updates. Both release images inherit
 the runtime verified by `deploy/check-bookworm-security.sh`, which checks the
 minimum patched Debian revisions and accepts later updates.
+
+When changing the Redis image, make a fresh backup and run an isolated
+restore with the candidate image first. After switching the store, update
+`redis_image` in the protected operations configuration to the running image
+ID and repeat the restore drill. Keep the previous image and recovery point
+until the new store and the drill have both passed.
