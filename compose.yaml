@@ -1,7 +1,7 @@
 name: mcp-hub
 services:
   store:
-    image: redis:7.4-alpine
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory", "512mb", "--maxmemory-policy", "noeviction", "--protected-mode", "yes", "--requirepass", "${STORE_PASSWORD:?Set STORE_PASSWORD in .env}"]
     environment:
       REDISCLI_AUTH: ${STORE_PASSWORD}

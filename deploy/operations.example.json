@@ -5,7 +5,7 @@
   "current_release": "/srv/mcp-hub/current",
   "deployment_lock": "/run/lock/mcp-hub-deploy.lock",
   "restore_check": "/usr/local/lib/mcp-hub/restore_check.py",
-  "redis_image": "redis:7.4-alpine",
+  "redis_image": "redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe",
   "audit_snapshot_dir": "/srv/mcp-hub/shared/audit-snapshots",
   "restic_environment": {
     "RESTIC_REPOSITORY": "/srv/mcp-hub/shared/operations/local-repository",
