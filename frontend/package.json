@@ -10,18 +10,18 @@
   },
   "dependencies": {
     "@codemirror/lang-python": "^6.2.1",
-    "@codemirror/lang-yaml": "^6.1.2",
-    "@codemirror/view": "^6.44.2",
+    "@codemirror/lang-yaml": "^6.1.4",
+    "@codemirror/view": "^6.44.5",
     "codemirror": "^6.0.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "^1.65.1",
-    "@types/react": "^19.3.3",
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.2.0",
-    "prettier": "3.10.1",
+    "prettier": "3.10.3",
     "typescript": "~5.9.2",
     "vite": "^7.3.8"
   }
